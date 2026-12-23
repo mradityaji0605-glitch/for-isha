@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOR ISHA ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #180d2b, #51265f, #a45b91);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 20px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    animation: fade 0.8s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 65px);
+    margin-bottom: 20px;
+    text-shadow: 0 0 25px #ffb5ed;
+}
+
+h2 {
+    color: #ffd0f3;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+button {
+    background: linear-gradient(90deg, #ff8bd6, #c084fc);
+    color: #32143f;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 12px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #ffb5ed;
+}
+
+.card {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(12px);
+    border-radius: 25px;
+    padding: 28px;
+    max-width: 750px;
+    width: 100%;
+    box-shadow: 0 0 35px rgba(255,150,230,0.15);
+}
+
+input {
+    padding: 14px;
+    border-radius: 25px;
+    border: none;
+    text-align: center;
+    font-size: 17px;
+    width: 220px;
+    margin: 15px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    animation: float 8s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% {transform: translateY(0) rotate(0deg); opacity: 0;}
+    15% {opacity: 0.8;}
+    100% {transform: translateY(-110vh) rotate(360deg); opacity: 0;}
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 2px solid #ffc4ed;
+    box-shadow: 0 0 15px #d77cc5;
+}
+
+.letter {
+    text-align: left;
+    white-space: pre-line;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.small {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-top: 20px;
+}
+
+@media(max-width: 500px) {
+    .gallery img {height: 140px;}
+    .card {padding: 20px;}
+    p {font-size: 16px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: PASSWORD -->
+<section class="page active" id="page1">
+    <div class="card">
+        <div style="font-size:55px">💗</div>
+        <h1>FOR ISHA ♡</h1>
+        <h2>A little surprise for you...</h2>
+        <p>Some surprises are meant for special people.</p>
+        <p>Enter the secret password to unlock yours.</p>
+
+        <input type="password" id="password" placeholder="Enter password">
+
+        <br>
+        <button onclick="unlock()">Unlock My Surprise ♡</button>
+        <p id="error" style="color:#ffb6d9"></p>
+    </div>
+</section>
+
+<!-- PAGE 2: WELCOME -->
+<section class="page" id="page2">
+    <div class="card">
+        <h1>Hey, Isha! ♡</h1>
+        <p>Someone has made a little corner of the internet just for you.</p>
+        <br>
+        <p>Because ordinary birthday wishes weren't enough today.</p>
+        <div style="font-size:55px;margin:20px">🌷✨💗</div>
+        <button onclick="showPage(3)">Let's Begin ♡</button>
+    </div>
+</section>
+
+<!-- PAGE 3: BIRTHDAY -->
+<section class="page" id="page3">
+    <div class="card">
+        <h1>Happy Birthday!</h1>
+        <h2>To my CEO Ma'am Devi ♡</h2>
+        <div style="font-size:75px">🎂</div>
+        <p>17 years of being wonderfully YOU!</p>
+        <p>May this new chapter bring you endless smiles, beautiful memories and everything your heart wishes for.</p>
+        <br>
+        <button onclick="showPage(4)">A Few Memories →</button>
+    </div>
+</section>
+
+<!-- PAGE 4: PHOTO GALLERY -->
+<section class="page" id="page4">
+    <div class="card">
+        <h1>Our Little Gallery</h1>
+        <p>Some moments deserve to stay forever. ♡</p>
+
+        <div class="gallery">
+            <img src="photo1.jpg" alt="Memory 1">
+            <img src="photo2.jpg" alt="Memory 2">
+            <img src="photo3.jpg" alt="Memory 3">
+            <img src="photo4.jpg" alt="Memory 4">
+            <img src="photo5.jpg" alt="Memory 5">
+            <img src="photo6.jpg" alt="Memory 6">
+        </div>
+
+        <p class="small">Little moments, precious memories. ♡</p>
+        <button onclick="showPage(5)">One Little Letter →</button>
+    </div>
+</section>
+
+<!-- PAGE 5: LETTER -->
+<section class="page" id="page5">
+    <div class="card">
+        <h1>For You, Isha ♡</h1>
+
+        <div class="letter">Happy 17th Birthday to my CEO Ma'am Devi! ♡
+
+Sabse pehle toh janamdin ki bahut-bahut badhai!
+
+Main sach mein bahut khush hoon ki tumhare is 17th birthday par tum mere saath ho. Mera matlab hai, aaj tum mujhse baat kar rahi ho aur main tumhare is khaas din ka ek chhota sa hissa ban paa raha hoon. Mere liye ye apne aap mein bahut khaas baat hai.
+
+Shayad tumhe yaad ho, lagbhag ek saal pehle maine kisi aur ke through tumhe birthday wish kiya tha. Lekin is baar main khud, apne tareeke se, tumhare liye kuch chhoti-chhoti surprises lekar aaya hoon. Bas dil se ek chhoti si koshish hai ki tumhare chehre par thodi si muskaan la sakun.
+
+Main hamesha yahi chahta hoon ki tum khush raho, haste raho aur tumhari zindagi mein kabhi khushiyon ki kami na ho.
+
+Aur haan, ek baat kehna chahta hoon… I want you to be with me, hamesha. Zindagi mein chahe kitne bhi badlav aayein, bas hamari ye baatein aur ek-doosre se judaav bana rahe.
+
+Jaisa ki tum jaanti hi ho, tum sach mein bahut achhi ho. Kabhi-kabhi mujhse kuch galtiyan ho jaati hain. Main logon se thoda kam baat karta hoon, isliye shayad kabhi-kabhi boring si baatein karne lagta hoon ya samajh nahi pata ki kya baat karun. Agar kabhi meri kisi baat se tumhe bura laga ho, toh uske liye sorry.
+
+Lekin ek baat sach hai...
+
+I MISS YOU. ❤️
+
+Aur aaj bas itna kehna hai ki tumhara ye birthday bahut khoobsurat ho. Tumhe woh saari khushiyan milein jiski tum haqdar ho.
+
+Once again, Happy 17th Birthday! ♡
+
+With love,
+Aditya ❤️</div>
+
+        <br>
+        <button onclick="showPage(6)">A Birthday Wish →</button>
+    </div>
+</section>
+
+<!-- PAGE 6: WISH -->
+<section class="page" id="page6">
+    <div class="card">
+        <h1>A Wish For You ✨</h1>
+        <div style="font-size:65px">🌙</div>
+        <p>May your dreams find their way to reality.</p>
+        <p>May you always have reasons to smile.</p>
+        <p>May life surprise you with beautiful moments.</p>
+        <p>And may you never forget how special you are.</p>
+        <br>
+        <h2>Keep shining, Isha! ♡</h2>
+        <button onclick="showPage(7)">One Last Thing →</button>
+    </div>
+</section>
+
+<!-- PAGE 7: END -->
+<section class="page" id="page7">
+    <div class="card">
+        <div style="font-size:75px">💗</div>
+        <h1>That's All, Isha!</h1>
+        <p>I hope this little surprise made you smile.</p>
+        <br>
+        <h2>Happy 17th Birthday Once Again! ♡</h2>
+        <p>Stay happy. Stay magical.</p>
+        <br>
+        <h1 style="font-size:35px">With love, Aditya ❤️</h1>
+        <button onclick="showPage(1)">Replay The Surprise ↺</button>
+    </div>
+</section>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicButton" onclick="toggleMusic()"
+style="position:fixed;top:12px;right:10px;z-index:10;padding:10px 15px">
+♫ Music
+</button>
+
+<script>
+function showPage(number) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number).classList.add("active");
+    window.scrollTo(0, 0);
+}
+
+function unlock() {
+    const password = document.getElementById("password").value;
+
+    if(password === "251209") {
+        document.getElementById("error").innerText = "";
+        showPage(2);
+    } else {
+        document.getElementById("error").innerText =
+        "Oops! Wrong password. Try again ♡";
+    }
+}
+
+const music = document.getElementById("music");
+
+function toggleMusic() {
+    if(music.paused) {
+        music.play().then(() => {
+            document.getElementById("musicButton").innerText = "♫ Playing";
+        }).catch(() => {
+            alert("Please add music.mp3 in the website folder first.");
+        });
+    } else {
+        music.pause();
+        document.getElementById("musicButton").innerText = "♫ Music";
+    }
+}
+
+// Floating hearts
+const symbols = ["♡", "💗", "💕", "✨", "🌸"];
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 450);
+</script>
+
+</body>
+</html>
